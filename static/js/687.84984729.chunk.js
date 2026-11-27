@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkbiography=self.webpackChunkbiography||[]).push([[687],{687:(e,s,p)=>{e.exports=p.p+"static/media/mi-sports.5ae9242693fe10091cfc.md"}}]);

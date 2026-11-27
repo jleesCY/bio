@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkbiography=self.webpackChunkbiography||[]).push([[298],{298:(e,a,p)=>{e.exports=p.p+"static/media/mi-weather.b40d8c164fd50b60de8d.md"}}]);

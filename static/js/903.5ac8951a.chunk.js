@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkbiography=self.webpackChunkbiography||[]).push([[903],{903:(e,s,p)=>{e.exports=p.p+"static/media/mi-notes.8bf355f79990675d3863.md"}}]);

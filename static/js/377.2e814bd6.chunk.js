@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkbiography=self.webpackChunkbiography||[]).push([[377],{377:(e,a,p)=>{e.exports=p.p+"static/media/mi-budget.e8c0ab3f687ee2674288.md"}}]);
