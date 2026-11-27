@@ -38,12 +38,12 @@ export const resumeData = {
         {
             category: "Languages",
             description: "The core languages I use regularly and am most comfortable with.",
-            items: ["C/C++", "Python", "Java", "JavaScript", "TypeScript", "Rust"]
+            items: ["C/C++", "Python", "Java", "Kotlin", "JavaScript", "TypeScript", "Rust"]
         },
         {
             category: "Frameworks & Libraries",
             description: "Architectural foundations for my personal and professional projects.",
-            items: ["React", "React Native", "Node.js", "Express", "Expo"]
+            items: ["React", "Jetpack Compose", "React Native", "Node.js", "Express", "Expo"]
         },
         {
             category: "Tools & Platforms",

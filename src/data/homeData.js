@@ -9,6 +9,8 @@ export const toolkitSkills = [
     { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
     { name: 'Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg' },
     { name: 'Kubernetes', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg' },
+    { name: 'Kotlin', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg' },
+    { name: 'Jetpack Compose', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jetpackcompose/jetpackcompose-original.svg' },
     { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
     { name: 'C', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg' },
     { name: 'Expo', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/expo/expo-original.svg' },
@@ -41,9 +43,10 @@ export const personalConcepts = [
     'Mobile & Mobile Web Dev',
     'Logic Simulation', 
     'WebGL & Creative Coding',
+    'Native Android (Kotlin + Compose)',
     'React Native / Expo Prebuild', 
     ];
 
 export const professionalDescription = "In my professional day-to-day, I focus on optimizing how we interface with LVC environments and SIL dataflows. I extract complex data—blending live flight recordings with simulation outputs—and translate it into robust databases and intuitive, high-performance UI tools that provide comprehensive insights into system behavior.";
 
-export const personalDescription = "Outside of work, I channel my passion for design into building highly polished, intuitive user interfaces for web and mobile. Whether I'm engineering hardware-accelerated mobile web experiences or developing interactive projects like a custom Boolean logic simulator, I love exploring the boundaries of modern front-end capabilities.";
+export const personalDescription = "Outside of work, I channel my passion for design into building highly polished, intuitive user interfaces for web and mobile. Whether I'm building mi., my growing family of minimal, private Android apps, or developing interactive projects like a custom Boolean logic simulator, I love exploring the boundaries of modern front-end capabilities.";

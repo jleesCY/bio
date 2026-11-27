@@ -16,8 +16,7 @@
     "react-router-dom": "^7.15.1",
     "react-scripts": "5.0.1",
     "react-syntax-highlighter": "^16.1.1",
-    "web-vitals": "^2.1.4",
-    "webpack-dev-middleware": "^7.4.5"
+    "web-vitals": "^2.1.4"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -44,5 +43,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
   }
 }

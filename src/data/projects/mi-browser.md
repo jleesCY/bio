@@ -1,26 +1,27 @@
 ## Overview
-mi. Browser is an open-source, minimalist mobile browser engineered to eliminate viewport clutter and optimize one-handed navigation through a centralized, bottom-docked control module called 'The Pill'. Designed so that every primary interaction remains within natural thumb reach, users can execute diverse navigation commands, view history, and trigger layout changes via fluid gestures on the Pill itself. By stripping away legacy browser UI overhead, it provides a distraction-free canvas focused entirely on content delivery.
+mi. Browser is the first app in **mi.** (said "my"), my family of minimal, gesture-driven, private Android apps. Everything you need is in a single control at the bottom of the screen, **the Pill**: search, switch tabs and go back and forward with a swipe, while ads, trackers and cookie banners are blocked for you. Nothing you do leaves your phone: no accounts, no analytics, no servers of its own.
 
-Built with a strict privacy-native architecture, all application state—including history management, multi-tab sessions, and granular configuration profiles—is persisted locally using highly optimized `AsyncStorage` lookups. This architecture entirely eliminates network overhead for configuration changes, ensuring instantaneous state resolution, lightning-fast application launches, and complete data autonomy. 
-
-Furthermore, the design philosophy prioritizes deep user agency. This is manifested in granular customizability engines that grant users absolute command over both the visual interface and backend behaviors, allowing the browser to adapt precisely to individual workflows.
-
-To augment everyday utility, mi. Browser integrates a specialized "Power Tools" suite directly into the core dashboard. This lightweight utility ecosystem provides advanced capabilities—including an instantaneous QR code scanner/generator, a performant find-in-page utility, an isolated download manager, and an ad-blocking toggle—without compromising the browser's minimal footprint.
+It's written natively in Kotlin with Jetpack Compose and Material 3 Expressive on Android's WebView, and set the standard every later mi. app follows: the look, the motion, the wording and the code architecture.
 
 ## Key Features
-- **The Control Pill:** A gesture-first navigation hub positioned for optimal ergonomic reach, leveraging directional swipe physics to manage page navigation, history logs, and core settings within a single component.
-- **Adaptive Design Engine:** A runtime configuration framework that empowers users to alter UI density, pill scaling, and interface corner geometry with real-time, application-wide style adaptation.
-- **Visual Tab & Bookmark Grid:** A structural management system utilizing unified, low-overhead grid layouts and isolated state handling for fluid context switching and efficient tab disposal.
-- **Integrated Power Tools:** A performance-focused utility suite embedded in the core dashboard, offering local QR parsing, text search, Reader View, and desktop user-agent toggles without draining system resources.
+- **One Pill for everything:** search with suggestions, inline answers (`20% of 150`, `5 km in mi`) and `!` shortcuts, plus back, forward and the tab switcher, all by swipe.
+- **Tab switcher** with live previews, tab groups, pinned tabs, tab search and undo, plus optional profiles that keep their own tabs, history and storage.
+- **Extensions:** add extensions made for Firefox on Android, run by mi.'s own WebExtensions engine, with a hand-tested list (Dark Reader, uBlock Origin, SponsorBlock and more).
+- **Follow prices:** follow a product and get told when it drops, goes on sale or comes back in stock, checked on the phone, with a home-screen widget.
+- **Built-in blocking** of ads, trackers and cookie banners, including uBlock Origin's scriptlets for ads inside sites like YouTube, tracking-free links and HTTPS Only.
+- **Sites as apps:** pin any site to the home screen as its own app with its own window and Recents card.
+- **Incognito tabs**, each with its own private storage, erased when closed.
 
 ## Architecture & Technologies
-- **React Native**: Provides the core framework for building the cross-platform native application.
-- **Expo**: Utilized for rapid development, testing, and deployment workflows.
-- **WebView**: Integrates native browser rendering capabilities within the React Native application.
-- **AsyncStorage**: Employed for persistent local storage, ensuring immediate state retrieval without network latency.
-- **TypeScript**: Ensures type safety and improves code maintainability throughout the architecture.
+- **Kotlin & Jetpack Compose**: The whole app is native Android, with a Material 3 Expressive UI and spring-based, gesture-driven motion.
+- **Android WebView**: Renders pages, extended with mi.'s own WebExtensions engine, content blocker and page hooks.
+- **JobScheduler**: Runs background price checks without a server or a constant connection.
+- **kotlinx.serialization**: Saves every store as JSON with crash-safe, synced writes.
+- **JUnit & Robolectric**: Every decision is a pure, unit-tested function.
 
 ## Technical Challenges
-Implementing a highly responsive, gesture-driven interface within React Native required careful optimization of the component layout hierarchy. Managing complex, real-time layout adaptations—such as fluid geometry scaling, dynamic runtime style injections, and active tab multi-grids—demanded strict state segregation and memoization strategies to eliminate rendering bottlenecks and maintain lag-free UI transitions.
+WebView was never designed to host browser extensions. Making Firefox add-ons run meant building a WebExtensions engine on top of it: unpacking `.xpi` packages, running background pages and popups in their own WebViews, injecting content scripts into tabs, and implementing the extension APIs natively (`storage`, `webRequest`, `declarativeNetRequest`, `alarms`, `webNavigation` and more). Before you install one, the engine scans the APIs it uses and rates how well it will work. The same hooks power the ad blocker, which runs network filters natively and injects uBlock Origin's scriptlets into pages to catch ads served from the site itself.
 
-A pervasive challenge was enforcing a minimal memory footprint and lightweight performance profile on lower-end Android hardware. Webview instances are notoriously resource-intensive; running multiple tabs concurrently while maintaining a highly customizable UI engine threatened to trigger aggressive OS garbage collection and background app termination. To mitigate this, the architecture implements a strict pool-management strategy for passive tab instances, serializing cold tabs into localized state while aggressively purging active DOM nodes from memory. This ensures the app maintains an incredibly low runtime footprint, fast startup times, and near-zero battery drain during extended browsing sessions.
+Price following had to work without a server. A JobScheduler job checks followed products in the background, first with a quick fetch and, when a shop builds its prices with JavaScript, with a hidden page load in its own isolated profile, then parses the price from the page's product data.
+
+To keep a feature-rich browser maintainable, every feature lives in one package (its rules, store, screens and WebView hooks), so deleting the package removes the feature. Decisions are pure, unit-tested functions, and state lives in small stores saved as JSON with crash-safe writes.
